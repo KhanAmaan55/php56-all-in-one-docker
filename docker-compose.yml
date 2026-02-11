@@ -1,0 +1,14 @@
+services:
+  php56-all-in-one:
+    build: .
+    platform: linux/amd64
+    container_name: php56-all-in-one
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/html
+      - mysql-data:/var/lib/mysql
+    privileged: true
+
+volumes:
+  mysql-data:
